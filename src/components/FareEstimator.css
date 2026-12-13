@@ -1,0 +1,142 @@
+.fare-estimator {
+  margin-top: 3rem;
+  padding: 2rem;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+}
+
+.fare-estimator-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.fare-estimator-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--burgundy);
+  margin-bottom: 0.3rem;
+}
+
+.fare-estimator-note {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.fare-tabs {
+  display: inline-flex;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fare-tab {
+  padding: 0.5rem 1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fare-tab.is-active {
+  background-color: var(--burgundy);
+  color: var(--bg-cream);
+}
+
+.fare-estimator-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.fare-slider-wrap {
+  flex: 1 1 260px;
+}
+
+.fare-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.65rem;
+}
+
+.fare-slider-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fare-km-value {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.fare-slider {
+  width: 100%;
+  accent-color: var(--burgundy);
+  cursor: pointer;
+}
+
+.fare-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.fare-output {
+  min-width: 120px;
+  text-align: right;
+}
+
+.fare-amount {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--burgundy);
+}
+
+@media (max-width: 600px) {
+  .fare-estimator {
+    padding: 1.5rem;
+  }
+
+  .fare-output {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+.fare-amount {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.fare-digit-slot {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+}
+
+.fare-digit {
+  display: inline-block;
+}

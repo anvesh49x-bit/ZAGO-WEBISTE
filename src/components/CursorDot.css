@@ -1,0 +1,21 @@
+.cursor-dot {
+  display: none;
+}
+
+@media (pointer: fine) and (min-width: 1024px) {
+  .cursor-dot {
+    display: block;
+    position: fixed;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--burgundy);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1200;
+    transition: opacity 0.2s ease, transform 0.12s ease-out;
+    will-change: transform;
+  }
+}
