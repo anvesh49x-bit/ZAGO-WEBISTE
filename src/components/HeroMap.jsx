@@ -54,6 +54,8 @@ export function HeroMap() {
       <img
         src="/hero-rider.webp"
         alt="ZAGO rider in Kanchikacherla on a commuter motorcycle"
+        width="640"
+        height="480"
         className="hero-image"
         loading="lazy"
       />
