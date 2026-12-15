@@ -69,11 +69,11 @@ export function Footer() {
 
             <div className="footer-col">
               <span className="footer-heading">Explore</span>
-              <a href="#about" className="footer-link">About</a>
-              <a href="#services" className="footer-link">Services</a>
-              <a href="#riders" className="footer-link">Drive with ZAGO</a>
-              <a href="#faq" className="footer-link">FAQ</a>
-              <a href="#contact" className="footer-link">Contact</a>
+              <a href="/passenger-app" className="footer-link">ZAGO Passenger App</a>
+              <a href="/rider-app" className="footer-link">ZAGO Rider App</a>
+              <a href="/kanchikacherla-bike-taxi" className="footer-link">Bike Taxi in Kanchikacherla</a>
+              <a href="/about-zago" className="footer-link">About ZAGO</a>
+              <a href="/blog" className="footer-link">Blog</a>
             </div>
           </div>
         </div>

@@ -21,7 +21,7 @@ export function SplashScreen({ onComplete }) {
       return;
     }
 
-    const duration = shouldReduceMotion ? 300 : 1000;
+    const duration = shouldReduceMotion ? 150 : 250;
     const timer = setTimeout(() => {
       try {
         sessionStorage.setItem(SESSION_KEY, '1');

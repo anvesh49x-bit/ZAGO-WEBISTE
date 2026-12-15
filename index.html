@@ -7,29 +7,29 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://www.zagorides.in/" />
-    <title>ZAGO Rides: Bike Taxi &amp; Parcel Delivery | Kanchikacherla</title>
+    <title>ZAGO Rides – Bike Taxi &amp; Ride Booking in Kanchikacherla</title>
     <meta
       name="description"
-      content="ZAGO offers 0% commission bike taxi rides and parcel delivery in Kanchikacherla, Andhra Pradesh. Direct rider pay, live tracking, and more cities soon."
+      content="Book bike taxi rides with ZAGO in Kanchikacherla, Andhra Pradesh. Choose your fare, connect directly with riders and track your ride."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.zagorides.in/" />
-    <meta property="og:site_name" content="ZAGO" />
+    <meta property="og:site_name" content="ZAGO Rides" />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:title" content="ZAGO Rides: Bike Taxi &amp; Parcel Delivery | Kanchikacherla" />
+    <meta property="og:title" content="ZAGO Rides – Bike Taxi &amp; Ride Booking in Kanchikacherla" />
     <meta
       property="og:description"
-      content="ZAGO offers 0% commission bike taxi rides and parcel delivery in Kanchikacherla, Andhra Pradesh. Direct rider pay, live tracking, and more cities soon."
+      content="Book bike taxi rides with ZAGO in Kanchikacherla, Andhra Pradesh. Choose your fare, connect directly with riders and track your ride."
     />
     <meta property="og:image" content="https://www.zagorides.in/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ZAGO Rides — Zero-commission bike taxi and parcel delivery in Kanchikacherla" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ZAGO Rides: Bike Taxi &amp; Parcel Delivery | Kanchikacherla" />
+    <meta name="twitter:title" content="ZAGO Rides – Bike Taxi &amp; Ride Booking in Kanchikacherla" />
     <meta
       name="twitter:description"
-      content="ZAGO offers 0% commission bike taxi rides and parcel delivery in Kanchikacherla, Andhra Pradesh. Direct rider pay, live tracking, and more cities soon."
+      content="Book bike taxi rides with ZAGO in Kanchikacherla, Andhra Pradesh. Choose your fare, connect directly with riders and track your ride."
     />
     <meta name="twitter:image" content="https://www.zagorides.in/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,9 +44,16 @@
         "@graph": [
           {
             "@type": "Organization",
-            "name": "ZAGO",
+            "@id": "https://www.zagorides.in/#organization",
+            "name": "ZAGO Rides",
+            "alternateName": "ZAGO",
             "url": "https://www.zagorides.in/",
             "logo": "https://www.zagorides.in/og-image.png",
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Arvex Technologies",
+              "url": "https://www.arvextech.in"
+            },
             "sameAs": [
               "https://www.instagram.com/zago.app?knvt=aWt4dG1iNG1lYzZt"
             ],
@@ -61,8 +68,13 @@
           },
           {
             "@type": "WebSite",
-            "name": "ZAGO",
-            "url": "https://www.zagorides.in/"
+            "@id": "https://www.zagorides.in/#website",
+            "name": "ZAGO Rides",
+            "alternateName": "ZAGO",
+            "url": "https://www.zagorides.in/",
+            "publisher": {
+              "@id": "https://www.zagorides.in/#organization"
+            }
           },
           {
             "@type": "MobileApplication",
