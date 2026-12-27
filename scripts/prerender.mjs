@@ -18,6 +18,19 @@ function escapeHtml(str) {
 function buildPageHtml({ routePath, title, description, bodyHtml, schemaExtra }) {
   const canonical = `${BASE_URL}${routePath}`;
   let html = template;
+  const isArticle = schemaExtra?.['@type'] === 'Article';
+  if (isArticle) html = html.replace('property="og:type" content="website"', 'property="og:type" content="article"');
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': routePath === '/blog' ? 'CollectionPage' : 'WebPage',
+    '@id': canonical + '#webpage',
+    url: canonical, name: title, description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': BASE_URL + '/#website' },
+    publisher: { '@id': BASE_URL + '/#organization' },
+  };
+  html = html.replace('</head>', '<script type="application/ld+json">' +
+    JSON.stringify(pageSchema).replaceAll('<', '\\u003c') + '</script></head>');
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(
@@ -61,6 +74,10 @@ function buildPageHtml({ routePath, title, description, bodyHtml, schemaExtra })
     `<div id="root">${bodyHtml}</div>`
   );
 
+  if (!html.includes(bodyHtml) || !html.includes('rel="canonical" href="' + canonical + '"') ||
+      (html.match(/<h1\b/g) || []).length !== 1) {
+    throw new Error('Invalid prerendered page: ' + routePath);
+  }
   const outDir = path.join(DIST_DIR, routePath.replace(/^\//, ''));
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
