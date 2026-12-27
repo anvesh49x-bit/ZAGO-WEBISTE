@@ -1,3 +1,4 @@
+import { Postcards } from '../components/Postcards'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, MapPin, Bike, Utensils, Package, Plus } from 'lucide-react'
 import { PASSENGER_APP_URL, RIDER_APP_URL } from '../constants/links'
@@ -28,7 +29,7 @@ function Reveal({children, className, id}) {
 export function HomePage(){
   const reduced = useReducedMotion()
   const {scrollY} = useScroll()
-  const x = useTransform(scrollY,[0,760],[0,36])
+  const x = useTransform(scrollY,[0,760],[0,58])
   return <main id="top" tabIndex={-1} className="town">
     <section className="container intro">
       <div className="pitch">
@@ -42,6 +43,10 @@ export function HomePage(){
       </div>
       <motion.div className="poster" style={{x:reduced?0:x}}>
         <img src="/town.jpg" fetchPriority="high" alt="ZAGO rider on a burgundy scooter passing palm trees at sunset"/>
+        <svg className="sunbursts" viewBox="0 0 100 100" aria-hidden="true">
+          <path fill="#ed9c32" d="M17 12Q17 18 22 18Q17 18 17 24Q17 18 12 18Q17 18 17 12"/>
+          <path fill="#821333" d="M24 9Q24 12 27 12Q24 12 24 15Q24 12 21 12Q24 12 24 9"/>
+        </svg>
       </motion.div>
     </section>
     <section id="services"><div className="container trio">
@@ -49,6 +54,7 @@ export function HomePage(){
         <Icon size={34} strokeWidth={1.6}/><div><h2>{name} {i===1 && <small>NEW</small>}</h2><p>{body}</p></div><ArrowUpRight size={20}/>
       </a>)}
     </div></section>
+    <Postcards/>
     <Reveal id="about" className="container split">
       <div><b>Rides &amp; parcels</b><h2>Your ride.<br/>Your fare.</h2><p>Start with a suggested price based on distance. Adjust your offer in the app before you send it to nearby riders.</p></div>
       <FareEstimator/>

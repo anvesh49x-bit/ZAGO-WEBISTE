@@ -23,7 +23,7 @@ export function Footer() {
           <div className="footer-brand">
             <ZagoLogo size="md" />
             <p className="footer-tagline">
-              Your ride. Your way. Zero-commission bike rides and parcel
+              Your ride. Your way. Bike rides, food and parcel
               delivery. Now live in Kanchikacherla.
             </p>
           </div>
