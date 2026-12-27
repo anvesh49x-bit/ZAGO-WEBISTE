@@ -15,9 +15,9 @@ const BlogPage = lazy(() =>
 );
 
 const BASE_URL = 'https://www.zagorides.in';
-const HOME_TITLE = 'ZAGO Rides – Bike Taxi & Ride Booking in Kanchikacherla';
+const HOME_TITLE = 'ZAGO | Bike Taxi, Food & Parcel Delivery in Kanchikacherla';
 const HOME_DESC =
-  'Book a bike taxi, order food from local restaurants or send parcels in Kanchikacherla, Andhra Pradesh. Choose your ride fare in the ZAGO Android app.';
+  'Choose your bike taxi fare, order food from local restaurants or send a parcel across Kanchikacherla. Get all three in the ZAGO app.';
 
 function normalizePath(p) {
   if (!p || p === '/') return '/';
