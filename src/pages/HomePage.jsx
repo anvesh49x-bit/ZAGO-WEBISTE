@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { foodFAQ } from '../data/seoPages'
 import { Postcards } from '../components/Postcards'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
@@ -28,27 +29,46 @@ function Reveal({children, className, id}) {
   </motion.section>
 }
 
+const scenes = [
+  ['town', 'A ZAGO rider passing palm trees at sunset', 'Your town,', 'on the move.', 'Book a bike taxi, order food or send a parcel across Kanchikacherla with one app.'],
+  ['tiffin', 'A cook handing over a takeaway order', 'Local food,', 'at your door.', 'Pick a restaurant, add a note for the kitchen and check your total before you order.'],
+  ['parcel', 'A neighbour receiving a parcel at her door', 'A parcel,', 'on its way.', 'Set the pickup and drop, add the receiver’s details and choose your delivery fare.']
+]
+
 export function HomePage(){
-  const reduced = useReducedMotion()
+  const [scene, select] = useState(0)
+  const [image, alt, line, accent, copy] = scenes[scene]
   const {scrollY} = useScroll()
-  const x = useTransform(scrollY,[0,760],[0,58])
+  const route = useTransform(scrollY, [0, 480], [.5, 1])
+  const reduced = useReducedMotion()
+  const x = useTransform(scrollY,[0,760],[0,24])
   return <main id="top" tabIndex={-1} className="town">
     <section className="container intro">
       <div className="pitch">
         <span className="location"><MapPin size={16}/> Live in Kanchikacherla</span>
-        <h1>Your town,<br/><em>on the move.</em></h1>
-        <p>Book a bike ride, order food from local favourites or send a parcel. All in one ZAGO app.</p>
+        <div aria-live="polite" key={image} className="scene-copy">
+          <h1>{line}<br/><em>{accent}</em></h1>
+          <p>{copy}</p>
+        </div>
         <div className="actions">
           <a className="pill" href={PASSENGER_APP_URL}><svg width="20" height="22" viewBox="0 0 22 24" aria-hidden="true"><path fill="currentColor" d="M1 1L12 12 1 23ZM3 0L16 7.5 13 11ZM17 8L22 11Q23 12 22 13L17 16 14 12ZM3 24L16 16.5 13 13Z"/></svg>Get on Google Play</a>
-          <a href="#services">Explore services <ArrowDown size={17}/></a>
+          <a href={scene ? services[scene][3] : "#services"}>{["Explore services","Explore food","Estimate fare"][scene]} <ArrowDown size={17}/></a>
         </div>
       </div>
       <motion.div className="poster" style={{x:reduced?0:x}}>
-        <img src="/town.jpg" fetchPriority="high" alt="ZAGO rider on a burgundy scooter passing palm trees at sunset"/>
+        <img key={image} src={'/'+image+'.jpg'} width="960" height="960" fetchPriority="high" alt={alt}/>
+        <svg className="town-route" viewBox="0 0 500 500" aria-hidden="true">
+          <motion.path d="M43 344C-10 233 38 92 177 54S449 84 466 199" fill="none" stroke="#9a2544" strokeWidth="1.6" style={{pathLength:reduced?1:route}}/>
+          <circle cx="43" cy="344" r="6" fill="#821333"/>
+          <circle cx="466" cy="199" r="7" fill="#e2952d"/>
+        </svg>
         <svg className="sunbursts" viewBox="0 0 100 100" aria-hidden="true">
           <path fill="#ed9c32" d="M17 12Q17 18 22 18Q17 18 17 24Q17 18 12 18Q17 18 17 12"/>
           <path fill="#821333" d="M24 9Q24 12 27 12Q24 12 24 15Q24 12 21 12Q24 12 24 9"/>
         </svg>
+        <div className="picker" role="group" aria-label="Explore ZAGO services">
+          {services.map(([Icon,name],i)=><button key={name} aria-pressed={scene===i} onClick={()=>select(i)}><Icon size={18}/>{['Rides','Food','Parcels'][i]}</button>)}
+        </div>
       </motion.div>
     </section>
     <section id="services"><div className="container trio">
@@ -71,7 +91,7 @@ export function HomePage(){
     <Reveal id="riders" className="container split">
       <div><b>Drive with ZAGO</b><h2>Keep your fare.</h2><p>Register in ZAGO Rider and submit your documents. Once approved, go online when you’re ready and choose nearby requests.</p>
       <a className="pill" href={RIDER_APP_URL}>Get ZAGO Rider <ArrowUpRight/></a></div>
-      <div className="percent">0%<span>platform commission on rides</span></div>
+      <div className="percent"><svg viewBox="0 0 320 215" aria-hidden="true"><motion.ellipse cx="160" cy="108" rx="151" ry="91" fill="none" stroke="#df932b" strokeWidth="2" initial={reduced?false:{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1.2}}/></svg>0%<span>platform commission on rides</span></div>
     </Reveal>
     <Reveal id="faq" className="container split">
       <h2>Good to know.</h2><div>{questions.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div>
