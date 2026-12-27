@@ -17,7 +17,12 @@ function escapeHtml(str) {
 
 function buildPageHtml({ routePath, title, description, bodyHtml, schemaExtra }) {
   const canonical = `${BASE_URL}${routePath}`;
-  let html = template;
+  let html = template.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (tag, raw) => {
+    const site = JSON.parse(raw);
+    if (!site['@graph']) return tag;
+    site['@graph'] = site['@graph'].filter(node => node['@id'] !== BASE_URL + '/#home');
+    return '<script type="application/ld+json">' + JSON.stringify(site) + '</script>';
+  });
   const isArticle = schemaExtra?.['@type'] === 'Article';
   if (isArticle) html = html.replace('property="og:type" content="website"', 'property="og:type" content="article"');
   const pageSchema = {
