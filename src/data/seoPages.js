@@ -1,31 +1,41 @@
 import { PASSENGER_APP_URL, RIDER_APP_URL } from '../constants/links.js';
 
+export const foodFAQ = {
+  q: 'Does ZAGO provide food delivery?',
+  a: 'Yes. ZAGO delivers food from local restaurants in Kanchikacherla, Andhra Pradesh. Open Food in the ZAGO app to see which restaurants deliver to your address.',
+}
+const foodLink = { label: 'Food delivery in Kanchikacherla', href: '/food-delivery-kanchikacherla' }
+
 export const SEO_PAGES = {
   '/food-delivery-kanchikacherla': {
     path: '/food-delivery-kanchikacherla',
-    title: 'Food Delivery in Kanchikacherla | Order Online with ZAGO',
-    metaDescription: 'Order food from local restaurants in Kanchikacherla with ZAGO. Browse menus, add kitchen instructions and review your total before confirming delivery.',
+    title: 'ZAGO Food Delivery in Kanchikacherla | How to Order',
+    metaDescription: foodFAQ.a,
     breadcrumbLabel: 'Food delivery',
     eyebrow: 'NEW IN THE ZAGO APP',
     h1: 'Food delivery in Kanchikacherla',
-    lead: 'Ordering lunch for one or dinner for the whole family? Open Food in the same ZAGO app you use for rides and choose a local restaurant.',
+    lead: 'ZAGO delivers meals from local restaurants in Kanchikacherla, Andhra Pradesh. Order in the same app you use for rides and parcels.',
     ctas: [{label: 'Get ZAGO on Google Play', href: PASSENGER_APP_URL, external: true, primary: true}],
     sections: [
       {heading: '1. Pick a restaurant', body: 'Open Food to see which restaurants are available. Browse the menu and check prices before adding dishes.'},
       {heading: '2. Make it yours', body: 'Choose quantities and add a note for the kitchen, such as a request for less spice.'},
       {heading: '3. Confirm delivery', body: 'Check your delivery pin, address and order total. Place your order and a ZAGO rider will bring it to you.'},
     ],
-    faqs: [{q: 'Do I need a separate app?', a: 'No. You can order food, book rides and send parcels in the ZAGO passenger app.'}],
+    faqs: [
+      foodFAQ,
+      {q: 'How do I check delivery availability?', a: 'Open Food and check your delivery address in the app. Restaurant options can vary by location and time.'},
+      {q: 'Where can I see my order total?', a: 'Add dishes to your cart and review the total in the app before you confirm the order.'},
+      {q: 'Do I need a separate app?', a: 'No. You can order food, book rides and send parcels in the ZAGO passenger app.'}],
   },
   '/passenger-app': {
     path: '/passenger-app',
     title: 'ZAGO Passenger App – Book Bike Taxi Rides Easily',
     metaDescription:
-      'Download ZAGO Passenger on Google Play to book bike taxi rides in Kanchikacherla. Choose your fare, track your rider live, and verify trips with your 4-digit Ride PIN.',
+      'Get ZAGO on Android to order food, send parcels and book bike taxis in Kanchikacherla. Choose your ride fare and track your rider.',
     breadcrumbLabel: 'ZAGO Passenger App',
     eyebrow: 'OFFICIAL PASSENGER APP',
     h1: 'ZAGO Passenger App',
-    lead: 'Book two-wheeler bike taxi rides in Kanchikacherla, Andhra Pradesh. View a suggested fare range, adjust your offer, track your assigned rider live, and verify trip start with your 4-digit Ride PIN.',
+    lead: 'Order food, send parcels or book a bike taxi in Kanchikacherla, Andhra Pradesh. View a suggested fare range, adjust your offer, track your assigned rider live, and verify trip start with your 4-digit Ride PIN.',
     ctas: [
       {
         label: 'Download ZAGO Passenger on Google Play',
@@ -42,7 +52,11 @@ export const SEO_PAGES = {
     ],
     sections: [
       {
-        heading: 'How to Book a Ride',
+        heading: 'How to Order Food',
+          body: 'Tap Food, pick a local restaurant and add dishes to your cart. Check the address and order total before confirming delivery.',
+        },
+        {
+          heading: 'How to Book a Ride',
         body: 'Open ZAGO Passenger, enter your pickup and drop locations within the supported Kanchikacherla service area, review the suggested fare range, and send your ride request.',
       },
       {
@@ -73,6 +87,7 @@ export const SEO_PAGES = {
       },
     ],
     relatedLinks: [
+        foodLink,
       { label: 'ZAGO Rider App', href: '/rider-app' },
       { label: 'Bike Taxi in Kanchikacherla', href: '/kanchikacherla-bike-taxi' },
       { label: 'How to Book a Bike Taxi', href: '/blog/how-to-book-bike-taxi-in-kanchikacherla' },
@@ -135,6 +150,7 @@ export const SEO_PAGES = {
       },
     ],
     relatedLinks: [
+        foodLink,
       { label: 'ZAGO Passenger App', href: '/passenger-app' },
       { label: '0% Commission Model', href: '/blog/what-is-a-0-percent-commission-bike-taxi-platform' },
       { label: 'About ZAGO Rides', href: '/about-zago' },
@@ -188,6 +204,7 @@ export const SEO_PAGES = {
       },
     ],
     relatedLinks: [
+        foodLink,
       { label: 'ZAGO Passenger App', href: '/passenger-app' },
       { label: 'How to Book in Kanchikacherla', href: '/blog/how-to-book-bike-taxi-in-kanchikacherla' },
       { label: 'About ZAGO Rides', href: '/about-zago' },
@@ -195,13 +212,13 @@ export const SEO_PAGES = {
   },
   '/about-zago': {
     path: '/about-zago',
-    title: 'About ZAGO Rides | Arvex Technologies',
+    title: 'About ZAGO | Bike Rides, Food and Parcel Delivery',
     metaDescription:
-      'Learn about ZAGO Rides, a zero-commission bike taxi platform operated by Arvex Technologies, now live in Kanchikacherla, Andhra Pradesh.',
+      'ZAGO is a local ride booking, food delivery and parcel delivery app operated by Arvex Technologies in Kanchikacherla, Andhra Pradesh.',
     breadcrumbLabel: 'About ZAGO',
     eyebrow: 'ABOUT THE PLATFORM',
-    h1: 'About ZAGO Rides',
-    lead: 'ZAGO Rides is a two-wheeler ride-booking platform operated by Arvex Technologies, built around transparent fares for passengers and 0% platform commission for riders.',
+    h1: 'About ZAGO',
+    lead: 'ZAGO is a local app operated by Arvex Technologies in Kanchikacherla, Andhra Pradesh. You can book a bike taxi, order a meal or send a parcel from the same app.',
     ctas: [
       {
         label: 'Download ZAGO Passenger',
@@ -218,7 +235,11 @@ export const SEO_PAGES = {
     ],
     sections: [
       {
-        heading: 'Our Ride-Booking Model',
+        heading: 'Food and parcel delivery',
+          body: 'For food, choose a restaurant and add dishes from its menu. For parcels, enter the pickup and drop addresses and the recipient details. A local rider handles delivery.',
+        },
+        {
+          heading: 'Our Ride-Booking Model',
         body: 'Passengers receive a distance-based suggested fare range, can adjust their offer in ₹5 increments, and connect directly with nearby riders.',
       },
       {
@@ -234,8 +255,9 @@ export const SEO_PAGES = {
         body: 'For support, reach us at support.zago@gmail.com or +91 8520003931.',
       },
     ],
-    faqs: [],
+    faqs: [foodFAQ],
     relatedLinks: [
+        foodLink,
       { label: 'ZAGO Passenger App', href: '/passenger-app' },
       { label: 'ZAGO Rider App', href: '/rider-app' },
       { label: 'Bike Taxi in Kanchikacherla', href: '/kanchikacherla-bike-taxi' },

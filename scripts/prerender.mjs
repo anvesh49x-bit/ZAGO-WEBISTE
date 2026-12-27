@@ -76,7 +76,10 @@ for (const page of Object.values(SEO_PAGES)) {
           .map((f) => `<dt>${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd>`)
           .join('')}</dl></section>`
       : '';
-  const bodyHtml = `<main><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.lead)}</p>${sectionsHtml}${faqsHtml}</main>`;
+  const linksHtml = (page.relatedLinks || [])
+    .map(({href, label}) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
+    .join(' ')
+  const bodyHtml = `<main><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.lead)}</p>${sectionsHtml}${faqsHtml}${linksHtml}</main>`;
 
   const schemaExtra = {
     '@context': 'https://schema.org',

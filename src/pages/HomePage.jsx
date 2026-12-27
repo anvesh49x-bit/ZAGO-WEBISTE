@@ -1,3 +1,4 @@
+import { foodFAQ } from '../data/seoPages'
 import { Postcards } from '../components/Postcards'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, MapPin, Bike, Utensils, Package, Plus } from 'lucide-react'
@@ -11,6 +12,7 @@ const services = [
   [Package, 'Parcel delivery', 'Enter the receiver’s details and a delivery note. A local rider takes it from there.', '#about'],
 ]
 const questions = [
+  [foodFAQ.q, foodFAQ.a],
   ['Where can I use ZAGO?', 'ZAGO is live in Kanchikacherla, Andhra Pradesh. Check your address in the app for available services.'],
   ['How do I order food?', 'Open Food in the ZAGO app, pick a restaurant and add dishes to your cart. Confirm your delivery address and check the total before placing your order.'],
   ['How do I pay for a ride or parcel?', 'Pay your rider directly in cash or by UPI.'],
@@ -62,7 +64,7 @@ export function HomePage(){
     <Reveal id="food" className="container">
       <div className="meal">
         <img className="plate" src="/biryani.jpg" loading="lazy" alt="Chicken biryani with lime and raita" />
-        <div><b>New in ZAGO</b><h2>What’s for lunch?</h2><p>From a quick dosa to a family order of biryani, see what’s cooking nearby. Open Food, choose your dishes and confirm your delivery address.</p>
+        <div><b>ZAGO Food delivery</b><h2>What’s for lunch?</h2><p>ZAGO delivers food from local restaurants in Kanchikacherla. Open Food to browse menus, choose your dishes and check the total before you order.</p>
         <a className="pill" href="/food-delivery-kanchikacherla">How to order food <ArrowUpRight/></a></div>
       </div>
     </Reveal>
