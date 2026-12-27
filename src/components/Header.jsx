@@ -5,14 +5,15 @@ import './Header.css';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#top' },
-  { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
+  { label: 'Food', href: '#food' },
   { label: 'Drive with ZAGO', href: '#riders' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Header() {
+  const home = window.location.pathname === '/' ? '' : '/';
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [activeSection, setActiveSection] = useState('top');
@@ -36,7 +37,7 @@ export function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const ids = ['top', 'about', 'services', 'riders', 'faq', 'contact'];
+    const ids = ['top', 'services', 'food', 'riders', 'faq', 'contact'];
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -80,17 +81,17 @@ export function Header() {
       }`}
     >
       <div className="container header-inner">
-        <a href="#top" className="header-logo" aria-label="ZAGO Home">
+        <a href="/" className="header-logo" aria-label="ZAGO Home">
           <ZagoLogo size="md" />
         </a>
 
         <nav className="header-nav" aria-label="Primary navigation">
           {NAV_LINKS.map((item) => {
-            const isActive = `#${activeSection}` === item.href;
+            const isActive = !home && `#${activeSection}` === item.href;
             return (
               <a
                 key={item.label}
-                href={item.href}
+                href={home + item.href}
                 className={`nav-link ${isActive ? 'is-active' : ''}`}
               >
                 {item.label}
@@ -100,7 +101,7 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <a href="#download" className="btn-header">
+          <a href={home + "#download"} className="btn-header">
             Get the App
           </a>
           <button
@@ -122,7 +123,7 @@ export function Header() {
             {NAV_LINKS.map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={home + item.href}
                 className="mobile-nav-link"
                 onClick={handleNavClick}
               >
@@ -130,7 +131,7 @@ export function Header() {
               </a>
             ))}
             <a
-              href="#download"
+              href={home + "#download"}
               className="mobile-nav-cta"
               onClick={handleNavClick}
             >

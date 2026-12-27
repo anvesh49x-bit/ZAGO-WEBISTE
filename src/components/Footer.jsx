@@ -72,6 +72,7 @@ export function Footer() {
               <a href="/passenger-app" className="footer-link">ZAGO Passenger App</a>
               <a href="/rider-app" className="footer-link">ZAGO Rider App</a>
               <a href="/kanchikacherla-bike-taxi" className="footer-link">Bike Taxi in Kanchikacherla</a>
+              <a href="/food-delivery-kanchikacherla" className="footer-link">Food delivery</a>
               <a href="/about-zago" className="footer-link">About ZAGO</a>
               <a href="/blog" className="footer-link">Blog</a>
             </div>

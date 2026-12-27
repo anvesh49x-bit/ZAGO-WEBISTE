@@ -1,6 +1,22 @@
 import { PASSENGER_APP_URL, RIDER_APP_URL } from '../constants/links.js';
 
 export const SEO_PAGES = {
+  '/food-delivery-kanchikacherla': {
+    path: '/food-delivery-kanchikacherla',
+    title: 'Food Delivery in Kanchikacherla | Order Online with ZAGO',
+    metaDescription: 'Order food from local restaurants in Kanchikacherla with ZAGO. Browse menus, add kitchen instructions and review your total before confirming delivery.',
+    breadcrumbLabel: 'Food delivery',
+    eyebrow: 'NEW IN THE ZAGO APP',
+    h1: 'Food delivery in Kanchikacherla',
+    lead: 'Ordering lunch for one or dinner for the whole family? Open Food in the same ZAGO app you use for rides and choose a local restaurant.',
+    ctas: [{label: 'Get ZAGO on Google Play', href: PASSENGER_APP_URL, external: true, primary: true}],
+    sections: [
+      {heading: '1. Pick a restaurant', body: 'Open Food to see which restaurants are available. Browse the menu and check prices before adding dishes.'},
+      {heading: '2. Make it yours', body: 'Choose quantities and add a note for the kitchen, such as a request for less spice.'},
+      {heading: '3. Confirm delivery', body: 'Check your delivery pin, address and order total. Place your order and a ZAGO rider will bring it to you.'},
+    ],
+    faqs: [{q: 'Do I need a separate app?', a: 'No. You can order food, book rides and send parcels in the ZAGO passenger app.'}],
+  },
   '/passenger-app': {
     path: '/passenger-app',
     title: 'ZAGO Passenger App – Book Bike Taxi Rides Easily',

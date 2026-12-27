@@ -1,10 +1,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { motion, useReducedMotion, useScroll } from 'framer-motion';
-import { SplashScreen } from './components/SplashScreen';
 import { Header } from './components/Header';
-import { JourneyRoute } from './components/JourneyRoute';
-import { CursorDot } from './components/CursorDot';
 import { HomePage } from './pages/HomePage';
 import { Footer } from './components/Footer';
 import { SEO_PAGES } from './data/seoPages';
@@ -20,7 +17,7 @@ const BlogPage = lazy(() =>
 const BASE_URL = 'https://www.zagorides.in';
 const HOME_TITLE = 'ZAGO Rides – Bike Taxi & Ride Booking in Kanchikacherla';
 const HOME_DESC =
-  'Book bike taxi rides with ZAGO in Kanchikacherla, Andhra Pradesh. Choose your fare, connect directly with riders and track your ride.';
+  'Book a bike taxi, order food from local restaurants or send parcels in Kanchikacherla, Andhra Pradesh. Choose your ride fare in the ZAGO Android app.';
 
 function normalizePath(p) {
   if (!p || p === '/') return '/';
@@ -139,10 +136,7 @@ export default function App() {
           pointerEvents: 'none',
         }}
       />
-      <CursorDot />
-      <SplashScreen />
       <Header />
-      {pathname === '/' && <JourneyRoute />}
       {pathname === '/' ? (
         <HomePage />
       ) : pathname.startsWith('/blog') ? (

@@ -57,8 +57,8 @@ function buildPageHtml({ routePath, title, description, bodyHtml, schemaExtra })
   }
 
   html = html.replace(
-    /<div id="root">[\s\S]*?<\/div>\s*<script type="module"/,
-    `<div id="root">${bodyHtml}</div>\n    <script type="module"`
+    /<div id="root">[\s\S]*?<\/div>/,
+    `<div id="root">${bodyHtml}</div>`
   );
 
   const outDir = path.join(DIST_DIR, routePath.replace(/^\//, ''));
